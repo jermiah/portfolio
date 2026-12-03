@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Writing desk — Jermiah Jerome</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="light-page writer-page" data-page="blogs" data-root="../../">
+  <div data-site-header></div>
+  <main id="main" class="writing-desk">
+    <section class="wrap writing-desk__intro">
+      <div>
+        <p class="kicker">Private publishing desk</p>
+        <h1 class="display display-md">WRITE IT.<br><span class="signal">SHIP IT.</span></h1>
+      </div>
+      <p>Draft, preview, and publish directly to the Blog. Only the owner account can save or publish.</p>
+    </section>
+    <section class="wrap writer-auth" data-writer-auth>
+      <div><h2>Sign in to write</h2><p>A secure sign-in link will be sent to the owner email address.</p></div>
+      <form data-login-form>
+        <label for="writer-email">Owner email</label>
+        <input id="writer-email" name="email" type="email" readonly autocomplete="email">
+        <button class="button" type="submit">Send sign-in link</button>
+        <p class="writer-status" data-auth-status aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="wrap writer-shell" data-writer-shell hidden>
+      <aside class="writer-library">
+        <div class="writer-library__top">
+          <div><p class="kicker">Your blog</p><h2>Drafts &amp; posts</h2></div>
+          <button class="text-button" type="button" data-new-post>New post</button>
+        </div>
+        <div class="writer-posts" data-writer-posts></div>
+        <button class="text-button writer-signout" type="button" data-sign-out>Sign out</button>
+      </aside>
+      <div class="writer-workspace">
+        <form class="writer-form" data-post-form>
+          <input type="hidden" name="id">
+          <div class="writer-field writer-field--title">
+            <label for="post-title">Title</label>
+            <textarea id="post-title" name="title" rows="2" maxlength="180" required placeholder="A sharp idea worth sharing"></textarea>
+          </div>
+          <div class="writer-form__meta">
+            <div class="writer-field"><label for="post-category">Category</label><input id="post-category" name="category" maxlength="60" placeholder="Agentic AI"></div>
+            <div class="writer-field"><label for="post-read-time">Minutes</label><input id="post-read-time" name="read_minutes" type="number" min="1" max="60" value="5"></div>
+            <div class="writer-field writer-field--slug"><label for="post-slug">URL slug</label><input id="post-slug" name="slug" maxlength="180" required placeholder="a-sharp-idea"></div>
+          </div>
+          <div class="writer-field"><label for="post-excerpt">Short introduction</label><textarea id="post-excerpt" name="excerpt" rows="3" maxlength="320" placeholder="The one thought readers should carry into the article."></textarea></div>
+          <div class="writer-field writer-field--body">
+            <div class="writer-field__label"><label for="post-body">Article</label><span>Markdown supported</span></div>
+            <textarea id="post-body" name="body" required placeholder="# Start with the idea&#10;&#10;Write plainly. Use **bold** when it earns attention.&#10;&#10;## Build the argument&#10;&#10;Keep each paragraph focused."></textarea>
+          </div>
+          <div class="writer-actions">
+            <p class="writer-status" data-save-status aria-live="polite"></p>
+            <div><button class="button button-outline" type="button" data-save-draft>Save draft</button><button class="button" type="button" data-publish>Publish now</button></div>
+          </div>
+        </form>
+        <section class="writer-preview" aria-labelledby="preview-title">
+          <div class="writer-preview__bar"><span>Live preview</span><span>Blog / <b data-preview-slug>new-post</b></span></div>
+          <article class="note-prose" data-preview><p class="note-prose__meta">Category · 5 min read</p><h1 id="preview-title">Your title will appear here</h1><p class="note-prose__dek">Your short introduction will set up the article.</p></article>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="../../app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+  <script src="../blog-config.js"></script>
+  <script src="../blog-common.js"></script>
+  <script src="../blog-write.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.git
+.gstack
+.vercel
+.env*
+output
+supabase
+README.md
